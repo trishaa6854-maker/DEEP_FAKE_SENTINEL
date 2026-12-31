@@ -22,3 +22,6 @@ Python, PyTorch, OpenCV, FastAPI, React, TypeScript, and modern deep learning ar
 DeepFake Sentinel aims to go beyond simple REAL or FAKE predictions by providing explainable, research-driven media analysis and visual forensic evidence. It is being developed as an advanced research-oriented prototype to support the investigation of potentially manipulated digital media.
 
 *Note: The system is intended as a supporting forensic tool, not an absolute guarantee of media authenticity.*
+
+###Demo Video(drive link)
+https://drive.google.com/file/d/1A3-QgstTCnP9xA7avc9mI3lFcJL0ACus/view?usp=sharing
