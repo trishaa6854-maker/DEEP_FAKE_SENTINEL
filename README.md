@@ -112,7 +112,7 @@ Deep-Fake Sentinel is a full-stack media forensics platform that evaluates image
 
 Default upload limits:
 
-- Images: 15 MB
+- Images: 10 MB
 - Videos: 100 MB
 - Audio: 100 MB
 
