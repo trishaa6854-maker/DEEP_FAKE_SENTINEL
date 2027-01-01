@@ -1,258 +1,349 @@
-# Deep-Fake Sentinel
+# DEEP-Fake Sentinel
 
-**An AI-powered media forensics platform for detecting synthetic and manipulated images, videos, and audio.**
+**AI-Powered Media Forensics & Deepfake Detection Platform**
 
-Deep-Fake Sentinel is a full-stack media forensics platform designed to identify potential indicators of AI-generated content, face manipulation, and synthetic speech. It combines neural network-based detectors with traditional forensic techniques, temporal analysis, metadata inspection, and multi-detector evidence fusion.
+Deep-Fake Sentinel is a full-stack media forensics platform designed to analyze images, videos, and audio for signs of AI-generated content, facial manipulation, and digital tampering.
 
-The platform provides visual attribution heatmaps, frame-level analysis, timestamped audio assessments, and downloadable forensic PDF reports to help users investigate potentially manipulated media.
+It combines deep learning models, computer vision, temporal video analysis, audio spoof detection, explainable AI visualizations, metadata inspection, and evidence fusion into a unified forensic analysis workspace.
 
-> **Important:** Detector scores are investigative indicators, not definitive proof of authenticity or manipulation. Results should be interpreted alongside other available evidence.
+The platform provides an interactive dashboard, detailed detection results, visual forensic evidence, historical analysis records, and downloadable PDF reports.
 
 ---
 
 ## Key Features
 
-### Image Analysis
-- Whole-image AI-generation detection.
-- Face manipulation detection.
-- Face localization and bounding boxes.
-- Grad-CAM visual attribution.
-- Error Level Analysis (ELA) heatmaps.
-- Laplacian noise-residual analysis.
+### Image Forensics
+- AI-generated image detection.
+- Deepfake and facial manipulation detection.
+- Face localization and bounding-box visualization.
+- Grad-CAM heatmaps for model explainability.
+- Error Level Analysis (ELA).
+- Noise residual analysis.
+- Image metadata inspection.
+- SHA-256 file integrity verification.
 
-### Video Analysis
-- FFmpeg-based frame sampling.
-- Frame-level visual analysis.
-- Temporal VideoGRU sequence analysis.
-- Audio spoof detection from extracted video audio.
-- Timestamped frame analysis and timeline.
-- Fallback analysis for videos with insufficient detectable faces.
+### Video Forensics
+- Automated video frame extraction.
+- Frame-level AI-generation and manipulation analysis.
+- Temporal video analysis using GRU-based embeddings.
+- Detection of inconsistencies across video frames.
+- Aggregated video authenticity assessment.
+- Frame-level forensic evidence visualization.
 
-### Audio Analysis
-- 16 kHz mono audio extraction and processing.
-- Synthetic and cloned speech detection.
-- Timestamped audio chunk analysis.
-- Silence detection and short-chunk filtering.
+### Audio Forensics
+- Deepfake voice detection.
+- Audio spoof detection.
+- Chunk-based audio analysis.
+- Voice authenticity assessment.
+- Confidence-based detection results.
 
 ### Evidence Fusion
-- Cross-detector agreement checks.
-- Conflict and uncertainty detection.
-- Suspicious, inconclusive, and no-indicator assessment states.
-- Confidence and agreement summaries.
-- Explicit model limitations and coverage information.
+- Combines outputs from multiple forensic detectors.
+- Conflict-aware evidence aggregation.
+- Consolidated forensic assessment.
+- Confidence scores and supporting evidence.
+- Identification of disagreements between individual detection models.
 
 ### Forensic Reports
-- SHA-256 file hashing.
-- Detector metadata and individual scores.
-- EXIF metadata and C2PA provenance fields.
-- SQLite-based analysis history.
-- Downloadable PDF forensic dossiers.
-- Optional Anthropic Claude-powered explanations.
-- Local explanation fallback when the external API is unavailable.
+- Detailed analysis summaries.
+- Detector-wise results and confidence scores.
+- Visual forensic evidence.
+- Downloadable PDF forensic reports.
+- Historical analysis records.
+- Optional Anthropic-powered report explanations.
+
+### Interactive Dashboard
+- Centralized media analysis workspace.
+- Image, video, and audio analysis.
+- Detection statistics and analysis history.
+- Detector and model information.
+- Report management.
+- Interactive visualizations and heatmaps.
+
+---
+
+## Detection Capabilities
+
+| Media | Detection & Analysis Techniques |
+|---|---|
+| Images | AI-generation detection, facial manipulation detection, ELA, noise residual analysis |
+| Videos | Frame extraction, frame-level detection, temporal GRU analysis |
+| Audio | Deepfake voice detection, audio spoof detection, chunk-based analysis |
 
 ---
 
 ## Technology Stack
 
-| Component | Technologies |
-|---|---|
-| Frontend | React 19, TypeScript, Vite |
-| Routing | React Router |
-| Styling | Tailwind CSS |
-| Icons | Lucide React |
-| Code Quality | Oxlint |
-| Backend | FastAPI, Python |
-| Validation | Pydantic |
-| Database | SQLite, Aiosqlite |
-| Deep Learning | PyTorch |
-| Computer Vision | OpenCV, Pillow |
-| Video Processing | FFmpeg, FFprobe |
-| ML Ecosystem | Hugging Face Transformers |
-| PDF Generation | FPDF2 |
-| AI Explanations | Anthropic SDK |
+**Frontend**
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Tailwind CSS
+- Lucide Icons
+
+**Backend**
+- Python
+- FastAPI
+- Pydantic
+- SQLite
+- Uvicorn
+
+**Machine Learning & Computer Vision**
+- PyTorch
+- OpenCV
+- MediaPipe
+- Timm
+- GRU-based temporal analysis
+- Grad-CAM
+- Error Level Analysis (ELA)
+
+**Processing & Reporting**
+- FFmpeg
+- FPDF
+- SHA-256
+- Anthropic API (optional)
+
+**Deployment**
+- Docker
+- Render
+
+---
+
+## System Architecture
+
+Deep-Fake Sentinel follows a modular full-stack architecture that separates the frontend, backend processing, machine learning inference, and forensic evidence aggregation.
+
+```text
+                    USER
+                     |
+                     v
+             REACT FRONTEND
+                     |
+                     v
+              FASTAPI BACKEND
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+        IMAGE      VIDEO      AUDIO
+       ANALYSIS   ANALYSIS   ANALYSIS
+          |          |          |
+          v          v          v
+      IMAGE ML   TEMPORAL    AUDIO ML
+       MODELS    ANALYSIS     MODELS
+          |          |          |
+          +----------+----------+
+                     |
+                     v
+               EVIDENCE FUSION
+                     |
+                     v
+            FORENSIC ASSESSMENT
+                     |
+             +-------+-------+
+             |               |
+             v               v
+        SQLITE STORAGE   PDF REPORTS
+             |
+             v
+       ANALYSIS HISTORY
+```
+
+---
+
+## Machine Learning Models
+
+Deep-Fake Sentinel uses dedicated machine learning models and supporting assets for its image, video, and audio forensic detection pipeline.
+
+The model files are maintained separately from the main GitHub repository.
+
+**Download all model assets:**
+
+[Google Drive – Deep-Fake Sentinel Models](https://drive.google.com/drive/folders/1ib5bhW_HDdmxdZxUeSOiNXTNpTj7c0wY?usp=drive_link)
+
+### Model Installation
+
+1. Open the Google Drive folder.
+2. Download the available model files.
+3. Extract downloaded archives, if applicable.
+4. Place the model files in their corresponding directories inside the project.
+5. Ensure that the model paths match the backend detector configuration.
+6. Restart the backend application.
+
+The application expects model assets at the paths configured by its detection modules.
 
 ---
 
 ## Project Structure
 
+The GitHub repository contains the complete application inside the `DEEPFAKE SENTINEL/` directory.
+
 ```text
-Deep-Fake-Sentinel/
+DEEP_FAKE_SENTINEL/
 │
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── fixtures/
-│   │   ├── lib/
-│   │   └── assets/
-│   └── package.json
+├── README.md
+|
+├── deep_fake_sentinel_ppt.pdf
 │
-├── backend/
-│   ├── app/
-│   │   ├── api/v1/
-│   │   ├── core/
-│   │   ├── database/
-│   │   ├── detectors/
-│   │   ├── fusion/
-│   │   ├── processors/
-│   │   ├── reports/
-│   │   └── schemas/
-│   │
-│   ├── ml_scripts/
-│   ├── requirements.txt
-│   └── .env.example
-│
-├── ml/
-│   ├── inference/
-│   └── checkpoints/
-│
-├── Dockerfile
-└── render.yaml
+└── DEEPFAKE SENTINEL/
+    │
+    ├── backend/
+    │   ├── app/
+    │   │   ├── api/
+    │   │   │   └── v1/
+    │   │   ├── core/
+    │   │   ├── database/
+    │   │   ├── detectors/
+    │   │   ├── fusion/
+    │   │   ├── processors/
+    │   │   ├── reports/
+    │   │   └── schemas/
+    │   │
+    │   ├── ml_scripts/
+    │   ├── requirements.txt
+    │   └── sentinel.db
+    │
+    ├── frontend/
+    │   ├── public/
+    │   ├── src/
+    │   │   ├── components/
+    │   │   ├── pages/
+    │   │   └── lib/
+    │   ├── package.json
+    │   └── vite.config.ts
+    │
+    ├── ml/
+    │   ├── data/
+    │   ├── checkpoints/
+    │   ├── face_manipulation/
+    │   ├── image_detection/
+    │   ├── preprocessing/
+    │   ├── inference/
+    │   └── explainability/
+    │
+    ├── Dockerfile
+    └── render.yaml
 ```
 
 ---
 
-## Model Downloads
+## Getting Started
 
-The trained machine learning models and associated checkpoint files are hosted externally to keep the GitHub repository lightweight.
+### Prerequisites
 
-<**[Download ML Models – Google Drive](https://drive.google.com/drive/folders/1ib5bhW_HDdmxdZxUeSOiNXTNpTj7c0wY?usp=drive_link)**>
-
-Download the required model assets and place them in the corresponding directories within the project.
-
-### Expected Model Structure
-
-```text
-ml/
-├── inference/
-│   └── image_sentinel.py
-│
-└── checkpoints/
-    ├── image_detection/
-    │   └── clip_vit_b16_v2_best.pt
-    │
-    ├── face_manipulation/
-    │   └── effnetv2_s_ffpp_v5_sbi_best_bal_acc.pt
-    │
-    ├── face_detection/
-    │   └── blaze_face_short_range.tflite
-    │
-    └── video_gru_best_v2.pt
-```
-
-The repository also includes audio model configuration files. Refer to the model download folder for the associated model assets.
-
-**Note:** Full neural inference requires the corresponding checkpoints and dependencies. Missing model weights may prevent the associated detector from running.
-
----
-
-## Supported Media
-
-| Media Type | Supported Formats |
-|---|---|
-| Images | JPEG, PNG, WebP |
-| Videos | MP4, MOV, and formats supported by FFmpeg |
-| Audio | WAV, MP3, M4A, OGG, FLAC |
-
-### Default Upload Limits
-
-- Images: 10 MB
-- Videos: 100 MB
-- Audio: 100 MB
-
----
-
-## Prerequisites
-
-Before running the application locally, ensure the following are installed:
+Install the following before running the application:
 
 - Python 3.11 or later
 - Node.js 22 or later
-- FFmpeg and FFprobe available in the system PATH
-- Required machine learning model assets and checkpoints
+- npm
+- FFmpeg
 - Git
-
-CUDA is optional. CPU-based execution is supported, although inference performance may vary.
-
----
-
-## Local Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
 git clone <YOUR_REPOSITORY_URL>
-cd Deep-Fake-Sentinel
+cd DEEP_FAKE_SENTINEL
 ```
 
-Download the required ML assets from the [Google Drive Model Repository](https://drive.google.com/drive/folders/1ib5bhW_HDdmxdZxUeSOiNXTNpTj7c0wY?usp=drive_link) and arrange them according to the model structure described above.
+### 2. Navigate to the Application Directory
 
-### 2. Configure the Backend
+All application components are located inside `DEEPFAKE SENTINEL/`.
 
-Navigate to the backend directory:
+```bash
+cd "DEEPFAKE SENTINEL"
+```
+
+### 3. Download Machine Learning Models
+
+Download the required model assets from:
+
+[Deep-Fake Sentinel – Google Drive Models](https://drive.google.com/drive/folders/1ib5bhW_HDdmxdZxUeSOiNXTNpTj7c0wY?usp=drive_link)
+
+Extract and place the downloaded files in the directories expected by the backend detector configuration.
+
+### 4. Backend Setup
+
+Open a terminal inside the `DEEPFAKE SENTINEL/` directory.
+
+Navigate to the backend:
 
 ```bash
 cd backend
 ```
 
-Create the environment file:
+Create a Python virtual environment:
 
-```powershell
-copy .env.example .env
-```
-
-Create and activate a Python virtual environment:
-
-```powershell
+```bash
 python -m venv .venv
-.venv\Scripts\activate
 ```
 
-Install the dependencies:
+Activate the environment.
+
+**Windows (PowerShell)**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Linux/macOS**
+
+```bash
+source .venv/bin/activate
+```
+
+Install Python dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Configure the environment variables in `.env`:
+Create the environment configuration file.
 
-```env
-ANTHROPIC_API_KEY=
-ANTHROPIC_MODEL=claude-haiku-5-5
-DEVICE=auto
+**Windows**
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-The Anthropic API key is optional. Without it, the application can use its local explanation fallback.
-
-### 3. Start the Backend
-
-From the `backend` directory, execute:
+**Linux/macOS**
 
 ```bash
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+cp .env.example .env
 ```
 
-The backend API will be available at:
-
-- API: http://127.0.0.1:8000
-- Swagger UI: http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000/redoc
-
-### 4. Start the Frontend
-
-Open a second terminal and navigate to the frontend directory:
+Start the FastAPI backend:
 
 ```bash
-cd frontend
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Install the dependencies:
+The backend will be accessible at:
+
+| Service | URL |
+|---|---|
+| Backend API | http://127.0.0.1:8000 |
+| Swagger Documentation | http://127.0.0.1:8000/docs |
+| Health Check | http://127.0.0.1:8000/api/v1/health |
+
+### 5. Frontend Setup
+
+Open another terminal.
+
+Navigate to the application directory and then the frontend:
 
 ```bash
-npm install
+cd "DEEPFAKE SENTINEL/frontend"
 ```
 
-Start the development server:
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the frontend development server:
 
 ```bash
 npm run dev
@@ -260,112 +351,60 @@ npm run dev
 
 Open the application:
 
-**http://localhost:5173**
+http://localhost:5173
 
-The Vite development server proxies `/api` requests to the FastAPI backend running on port 8000.
+The Vite development server proxies `/api` requests to the local FastAPI backend.
+
+---
+
+## Environment Configuration
+
+Create a `.env` file inside `DEEPFAKE SENTINEL/backend/` using `.env.example` as a reference.
+
+| Variable | Description |
+|---|---|
+| `ANTHROPIC_API_KEY` | Optional API key for AI-powered report explanations |
+| `ANTHROPIC_MODEL` | Anthropic model used for report explanations |
+| `DEVICE` | Machine learning runtime device: `auto`, `cpu`, or `cuda` |
+
+Additional configuration options cover:
+
+- File upload size limits.
+- Detection thresholds.
+- Storage directories.
+- API version prefixes.
+- Model execution settings.
 
 ---
 
 ## API Endpoints
 
-The backend exposes the following REST API endpoints:
+The backend exposes RESTful endpoints through FastAPI.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/v1/health` | Check service health |
-| GET | `/api/v1/models` | Retrieve detector metadata |
+| GET | `/api/v1/health` | Check backend health |
+| GET | `/api/v1/models` | Retrieve available detector information |
 | POST | `/api/v1/analyze/image` | Analyze an image |
-| POST | `/api/v1/analyze/video` | Queue video analysis |
-| GET | `/api/v1/jobs/{job_id}` | Retrieve video job status |
 | POST | `/api/v1/analyze/audio` | Analyze an audio file |
-| GET | `/api/v1/reports` | List stored reports |
-| GET | `/api/v1/reports/{report_id}` | Retrieve a report |
+| POST | `/api/v1/analyze/video` | Submit a video analysis job |
+| GET | `/api/v1/jobs/{job_id}` | Retrieve video analysis status |
+| GET | `/api/v1/reports` | Retrieve analysis history |
+| GET | `/api/v1/reports/{report_id}` | Retrieve a forensic report |
 | GET | `/api/v1/reports/{report_id}/pdf` | Download a PDF report |
-| POST | `/api/v1/reports/{report_id}/explanation` | Generate a plain-language explanation |
+| POST | `/api/v1/reports/{report_id}/explanation` | Generate an AI-powered report explanation |
 
----
+Interactive API documentation:
 
-## Assessment States
-
-Deep-Fake Sentinel uses three assessment categories to communicate the available forensic evidence.
-
-| Assessment | Description |
-|---|---|
-| **No Strong Indicators** | No active detector produced a result above the configured suspicion thresholds. |
-| **Suspicious Indicators** | One or more detectors produced suspicious outputs, or multiple independent detectors exceeded their thresholds. |
-| **Inconclusive** | Evidence is insufficient, detector coverage is incomplete, or conflicting signals prevent a reliable assessment. |
-
-These categories describe the available detector evidence and should not be interpreted as definitive authenticity verdicts.
-
----
-
-## Architecture Overview
-
-The application follows a modular client-server architecture.
-
-```text
-                 CLIENT
-                   │
-                   ▼
-             React Frontend
-                   │
-                   ▼
-              FastAPI API
-                   │
-          ┌────────┴─────────┐
-          │                  │
-          ▼                  ▼
-    Upload Validation   Metadata Extraction
-          │                  │
-          └────────┬─────────┘
-                   │
-                   ▼
-            Media Processing
-                   │
-          ┌────────┼─────────┐
-          │        │         │
-          ▼        ▼         ▼
-        Image    Video     Audio
-       Analysis  Analysis  Analysis
-          │        │         │
-          └────────┼─────────┘
-                   │
-                   ▼
-            Evidence Fusion
-                   │
-                   ▼
-            Assessment Engine
-                   │
-          ┌────────┴─────────┐
-          │                  │
-          ▼                  ▼
-      SQLite DB         PDF Reports
-          │                  │
-          └────────┬─────────┘
-                   │
-                   ▼
-                Storage
-          ┌────────┼─────────┐
-          │        │         │
-          ▼        ▼         ▼
-       Uploaded  Heatmaps  Reports
-        Media
-```
-
-### Processing Pipeline
-
-1. **Upload and Validation:** Media files undergo upload validation and security checks.
-2. **Preprocessing:** Metadata extraction, video frame sampling, and audio extraction.
-3. **Detection:** Relevant neural models and traditional forensic techniques analyze the media.
-4. **Evidence Fusion:** Detector outputs are evaluated for agreement, conflicts, and uncertainty.
-5. **Assessment:** The platform generates an evidence-based assessment with confidence and coverage information.
-6. **Reporting:** Results, file hashes, detector metadata, and visual evidence are stored and compiled into downloadable PDF reports.
+http://127.0.0.1:8000/docs
 
 ---
 
 ## Docker Deployment
 
-The application can also be deployed using Docker.
+The project supports containerized deployment using Docker.
+
+**Important:** Run all Docker commands from inside the `DEEPFAKE SENTINEL/` directory, where the Dockerfile is located.
 
 Build the Docker image:
 
@@ -373,87 +412,80 @@ Build the Docker image:
 docker build -t deep-fake-sentinel .
 ```
 
-Run the container:
+Run the application:
 
 ```bash
-docker run --rm -p 10000:10000 deep-fake-sentinel
+docker run --env-file backend/.env -p 10000:10000 deep-fake-sentinel
 ```
 
-Open:
+Access the application:
 
 http://localhost:10000
 
-The Docker image builds the frontend and serves it together with the FastAPI backend.
-
-Ensure the required model assets and persistent storage are configured for the deployment environment.
+The Docker configuration builds the React frontend and serves it alongside the FastAPI backend.
 
 ---
 
-## Render Deployment
+## Cloud Deployment
 
-The repository includes a `render.yaml` configuration for deploying the application as a Docker-based web service.
+The project includes a `render.yaml` configuration for deployment on Render.
 
-The deployment configuration includes:
+The deployment configuration supports:
 
-- Docker runtime.
-- Port 10000.
-- `/api/v1/health` health-check endpoint.
-- Anthropic API key configuration.
-- Anthropic model configuration.
+- Docker-based application builds.
+- Frontend and backend integration.
+- Environment variable configuration.
+- Health-check monitoring.
+- Dynamic port configuration.
 
-### Required Environment Variables
+The `/api/v1/health` endpoint is used for application health monitoring.
 
-```env
-ANTHROPIC_API_KEY=
-ANTHROPIC_MODEL=
-DEVICE=auto
-FRONTEND_DIST_DIR=
+---
+
+## Screenshots
+
+Screenshots of the application can be maintained in a `docs/` directory inside `DEEPFAKE SENTINEL/`.
+
+Suggested screenshots:
+
+```text
+docs/
+├── dashboard.png
+├── analysis.png
+├── reports.png
+└── heatmaps.png
 ```
 
-### Deployment Requirements
+Add screenshots using Markdown:
 
-Before deploying, ensure:
-
-- Required ML source files and checkpoints are available.
-- Environment variables are configured.
-- Persistent storage is configured for the SQLite database and generated artifacts.
-- FFmpeg is available in the deployment environment.
-- The deployed application has sufficient resources for the selected inference workloads.
+```markdown
+![Dashboard](docs/dashboard.png)
+```
 
 ---
 
-## Frontend Commands
+## Forensic Assessment
 
-Run these commands from the `frontend` directory.
+Deep-Fake Sentinel combines multiple detection techniques to generate a consolidated forensic assessment instead of relying on a single detection model.
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Build the production frontend |
-| `npm run lint` | Run Oxlint |
-| `npm run preview` | Preview the production build |
+The platform presents detector outputs, confidence scores, visual evidence, and supporting forensic indicators to assist in investigating potentially manipulated media.
+
+Detection scores are investigative indicators and should not be interpreted as definitive proof of authenticity or manipulation.
 
 ---
 
-## Limitations and Considerations
+## Acknowledgements
 
-- Detection accuracy depends on the underlying models, their training datasets, and the quality of the input media.
-- Different detectors may produce conflicting results.
-- Some analysis features require specific model checkpoints to be available.
-- Video analysis depends on successful frame sampling and sufficient visual evidence.
-- Audio analysis may be affected by background noise, compression, and recording quality.
-- EXIF and C2PA metadata can be missing, modified, or unavailable.
-- Heatmaps and visual attribution methods indicate model attention, not definitive proof of manipulation.
-- CPU inference may be slower than GPU-accelerated execution.
+Deep-Fake Sentinel brings together technologies and concepts from:
 
-Deep-Fake Sentinel is intended as an investigative and analytical tool rather than a standalone authentication system.
-
----
-
-## License
-
-Add your chosen open-source license here before distributing the project.
+- Artificial Intelligence and Deep Learning
+- Digital Image Forensics
+- Computer Vision
+- Audio Signal Processing
+- Video Analysis
+- Explainable AI
+- Full-Stack Application Development
 
 ---
 
-**Deep-Fake Sentinel — Investigating the authenticity of digital media through AI-powered forensics.**
+**Deep-Fake Sentinel — Bringing transparency and intelligence to digital media forensics.**
