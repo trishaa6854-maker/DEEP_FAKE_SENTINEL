@@ -488,4 +488,7 @@ Deep-Fake Sentinel brings together technologies and concepts from:
 
 ---
 
+**DEMO VIDEO LINK**
+https://drive.google.com/file/d/1A3-QgstTCnP9xA7avc9mI3lFcJL0ACus/view?usp=sharing
+
 **Deep-Fake Sentinel — Bringing transparency and intelligence to digital media forensics.**
